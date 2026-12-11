@@ -1,0 +1,21 @@
+# Enterprise DevOps GitOps Repository
+
+This repository contains Kubernetes deployment
+configurations managed through GitOps.
+
+## Structure
+
+- applications/
+- infrastructure/
+
+## Deployment Tool
+
+ArgoCD
+
+## Kubernetes Platform
+
+AWS EKS
+
+## Status
+
+GitOps configuration pending.
