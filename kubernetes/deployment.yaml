@@ -18,13 +18,13 @@ spec:
     spec:
       containers:
         - name: platform-demo-container
-          image: 418253155399.dkr.ecr.us-east-1.amazonaws.com/enterprise-devops/platform-demo-app:1.1
+          image: 418253155399.dkr.ecr.us-east-1.amazonaws.com/enterprise-devops/platform-demo-app:1.2
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000
           env:
             - name: APP_VERSION
-              value: "1.1"
+              value: "1.2"
           resources:
             requests:
               cpu: 100m
@@ -44,3 +44,4 @@ spec:
               port: 5000
             initialDelaySeconds: 15
             periodSeconds: 20
+
