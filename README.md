@@ -8,23 +8,54 @@ The Enterprise Self-Service DevOps Platform is a Flask-based application deploye
 
 Prometheus collects application and infrastructure metrics, while Grafana provides monitoring dashboards.
 
+
 ## Architecture
 
 ```mermaid
-flowchart TD
-    A[Developer] --> B[GitHub Application Repository]
-    B --> C[Docker Image Build]
-    C --> D[Amazon ECR]
-    A --> E[GitOps Repository]
-    F[Terraform] --> G[AWS VPC and Networking]
-    G --> H[Amazon EKS Cluster]
-    D --> H
-    E --> I[Argo CD]
-    I --> H
-    H --> J[Flask Application Pods]
-    J --> K[Prometheus]
-    K --> L[Grafana Dashboards]
-    K --> M[Prometheus Alert Rules]
+flowchart TB
+    DEV["Developer"]
+
+    subgraph SOURCE["Source Control"]
+        APP["Application Repository"]
+        GITOPS["GitOps Repository"]
+    end
+
+    subgraph AWS["AWS Cloud - us-east-1"]
+        subgraph INFRA["Infrastructure - Terraform"]
+            VPC["Amazon VPC"]
+            SUBNETS["Public and Private Subnets"]
+            NAT["NAT Gateway"]
+        end
+
+        subgraph EKS["Amazon EKS"]
+            ARGO["Argo CD"]
+            PODS["Flask Application Pods"]
+            SVC["Kubernetes Service"]
+        end
+
+        ECR["Amazon ECR"]
+    end
+
+    subgraph OBS["Monitoring and Observability"]
+        PROM["Prometheus"]
+        GRAF["Grafana"]
+        ALERT["Prometheus Alert Rules"]
+    end
+
+    DEV --> APP
+    DEV --> GITOPS
+    DEV --> INFRA
+    APP --> ECR
+    INFRA --> VPC
+    VPC --> SUBNETS
+    SUBNETS --> NAT
+    GITOPS --> ARGO
+    ARGO --> EKS
+    ECR --> PODS
+    PODS --> SVC
+    PODS --> PROM
+    PROM --> GRAF
+    PROM --> ALERT
 ```
 
 ## Technology Stack
